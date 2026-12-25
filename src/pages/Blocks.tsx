@@ -1,7 +1,8 @@
 import { useApi } from "../api";
 import { useM } from "../i18n";
 import { PageTitle, Section } from "../layout";
-import { blockColumns, PagedTable } from "../lists";
+import { blockColumns } from "../lists";
+import { PagedTable } from "../PagedTable";
 
 export function BlocksPage() {
   const m = useM().blocks;
@@ -11,6 +12,7 @@ export function BlocksPage() {
       <PageTitle title={m.title} sub={m.sub} />
       <Section>
         <PagedTable
+          sequenceStart={1}
           queryKey={["blocks", "list"]}
           fetchPage={(before) => api.blocks({ before, limit: 30 })}
           columns={blockColumns}

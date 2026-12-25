@@ -5,7 +5,8 @@ import { useSearchParams } from "react-router";
 import { useApi } from "../api";
 import { useM } from "../i18n";
 import { PageTitle, Section } from "../layout";
-import { assetColumns, PagedTable } from "../lists";
+import { assetColumns } from "../lists";
+import { PagedTable } from "../PagedTable";
 
 const STATUS = ["", "active", "redeemed"] as const;
 const TIER = ["", "single", "dual"] as const;
@@ -54,6 +55,7 @@ export function AssetsPage() {
       />
       <Section>
         <PagedTable
+          sequenceStart={status || tier ? undefined : 0}
           queryKey={["assets", "list", status, tier]}
           fetchPage={(before) => api.assets({ before, limit: 30, status, tier })}
           columns={assetColumns}

@@ -5,7 +5,8 @@ import { useSearchParams } from "react-router";
 import { useApi } from "../api";
 import { useM } from "../i18n";
 import { PageTitle, Section } from "../layout";
-import { PagedTable, txColumns } from "../lists";
+import { txColumns } from "../lists";
+import { PagedTable } from "../PagedTable";
 
 const TYPES: readonly (TxType | "")[] = ["", "PAY", "ISSUE", "TRANSFER", "REDEEM", "REGISTER"];
 
@@ -31,6 +32,7 @@ export function TxsPage() {
       <Section>
         <SizeLegend className="mb-4 justify-end" />
         <PagedTable
+          sequenceStart={type ? undefined : 0}
           queryKey={["txs", "list", type]}
           fetchPage={(before) => api.txs({ before, limit: 30, type })}
           columns={txColumns}

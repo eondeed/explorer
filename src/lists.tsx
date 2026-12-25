@@ -1,22 +1,17 @@
 import { formatBytes, formatInt, retentionLabel, statusLabel, timeAgo } from "@eondeed/kit";
-import { formatAmount, type AssetRow, type BlockRow, type Page, type TxRow } from "@eondeed/sdk";
+import { formatAmount, type AssetRow, type BlockRow, type TxRow } from "@eondeed/sdk";
 import {
   AddressTag,
-  DataTable,
   HashText,
-  LoadMore,
   SizeBar,
   StatusPill,
   TierBadge,
   TxTypeTag,
   type Column,
 } from "@eondeed/ui";
-import { useInfiniteQuery, type QueryKey } from "@tanstack/react-query";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
-import { useNow } from "./api";
-import { currentMessages, useM } from "./i18n";
-import { Empty, Failed } from "./layout";
+import { currentMessages } from "./i18n";
 import { to } from "./routes";
 import { isSimulated, SimulationBadge } from "./simulation";
 
@@ -190,58 +185,4 @@ export function assetColumns(now: number): Column<AssetRow>[] {
       cell: (a) => <span className="whitespace-nowrap text-fg-2">{timeAgo(a.updated_time_ms, now)}</span>,
     },
   ];
-}
-
-/**
- * 可以一直“加载更早的”的列表。fetchPage 收到上一页给出的游标。
- */
-export function PagedTable<T>({
-  queryKey,
-  fetchPage,
-  columns,
-  rowKey,
-  caption,
-  emptyTitle,
-  emptyHint,
-}: {
-  queryKey: QueryKey;
-  fetchPage: (before: number | undefined) => Promise<Page<T>>;
-  columns: (now: number) => Column<T>[];
-  rowKey: (row: T) => string | number;
-  caption: string;
-  emptyTitle: string;
-  emptyHint?: string;
-}) {
-  const now = useNow();
-  const m = useM().list;
-  const q = useInfiniteQuery({
-    queryKey,
-    queryFn: ({ pageParam }) => fetchPage(pageParam),
-    initialPageParam: undefined as number | undefined,
-    getNextPageParam: (last) => last.next_before,
-  });
-  if (q.isError && !q.data) {
-    return <Failed title={m.loadError} error={q.error} onRetry={() => void q.refetch()} />;
-  }
-  const rows = q.data?.pages.flatMap((p) => p.items);
-  return (
-    <>
-      <DataTable
-        caption={caption}
-        columns={columns(now)}
-        rows={rows}
-        rowKey={rowKey}
-        empty={<Empty title={emptyTitle} hint={emptyHint} />}
-      />
-      {q.isError ? (
-        <Failed
-          title={m.loadError}
-          error={q.error}
-          onRetry={() => void (q.isFetchNextPageError ? q.fetchNextPage() : q.refetch())}
-        />
-      ) : (
-        <LoadMore hasMore={!!q.hasNextPage} loading={q.isFetchingNextPage} onClick={() => void q.fetchNextPage()} />
-      )}
-    </>
-  );
 }

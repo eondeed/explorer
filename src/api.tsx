@@ -22,13 +22,15 @@ export function useApi(): Api {
 }
 
 interface Live {
+  /** 链重置时丢弃之前的翻页位置。 */
+  epoch: number;
   /** 推送连接是否通着。 */
   connected: boolean;
   /** 最近收到的一个区块。 */
   latest: BlockRow | null;
 }
 
-const LiveContext = createContext<Live>({ connected: false, latest: null });
+const LiveContext = createContext<Live>({ connected: false, latest: null, epoch: 0 });
 
 export const useLive = () => useContext(LiveContext);
 
@@ -41,18 +43,18 @@ const IMMUTABLE = new Set(["block", "tx"]);
  */
 export function ApiProvider({ api, children }: { api: Api; children: ReactNode }) {
   const qc = useQueryClient();
-  const [live, setLive] = useState<Live>({ connected: false, latest: null });
+  const [live, setLive] = useState<Live>({ connected: false, latest: null, epoch: 0 });
 
   useEffect(
     () =>
       api.subscribe({
         onStatus: (connected) => setLive((l) => ({ ...l, connected })),
         onBlock: (latest) => {
-          setLive({ connected: true, latest });
+          setLive((l) => ({ ...l, connected: true, latest }));
           void qc.invalidateQueries({ predicate: (q) => !IMMUTABLE.has(String(q.queryKey[0])) });
         },
         onReset: () => {
-          setLive((l) => ({ ...l, latest: null }));
+          setLive((l) => ({ ...l, latest: null, epoch: l.epoch + 1 }));
           void qc.invalidateQueries();
         },
       }),

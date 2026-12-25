@@ -6,7 +6,8 @@ import { useParams, useSearchParams } from "react-router";
 import { useApi } from "../api";
 import { useM } from "../i18n";
 import { Empty, Failed, Section } from "../layout";
-import { assetColumns, PagedTable, txColumns } from "../lists";
+import { assetColumns, txColumns } from "../lists";
+import { PagedTable } from "../PagedTable";
 import { SimulationBadge } from "../simulation";
 
 const TABS = ["txs", "held", "issued"] as const;

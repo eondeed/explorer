@@ -46,7 +46,7 @@ describe("浏览器模拟标记", () => {
     const block = await api.block(tx.height);
     const home = renderPage(to.home(), [["summary"], await api.summary()], [["txs", "home"], { items }]);
     expect(home).toContain("全链统计包含模拟交易和模拟仓单");
-    const list = renderPage(to.txs(), [["txs", "list", ""], { pages: [{ items }], pageParams: [undefined] }]);
+    const list = renderPage(to.txs(), [["txs", "list", ""], { items }]);
     const detail = renderPage(to.block(tx.height), [["block", String(tx.height)], { ...block, txs: items }]);
     for (const html of [home, list, detail]) {
       expect(html.match(/模拟测试/g)).toHaveLength(1);
@@ -64,7 +64,7 @@ describe("浏览器模拟标记", () => {
       renderPage(
         to.address(tx.sender),
         [["account", tx.sender], { ...account, simulation }],
-        [["txs", "addr", tx.sender], { pages: [{ items: [incoming] }], pageParams: [undefined] }],
+        [["txs", "addr", tx.sender], { items: [incoming] }],
       );
     expect(renderTx(true)).toContain("模拟测试");
     expect(renderTx()).not.toContain("模拟测试");
@@ -77,7 +77,7 @@ describe("浏览器模拟标记", () => {
 
   it("仓单列表保留 ID，详情区分链下摘要和链上记录，只显示公开字段", () => {
     const items = [{ ...assets.items[0], simulation: true }, assets.items[1]];
-    const list = renderPage(to.assets(), [["assets", "list", "", ""], { pages: [{ items }], pageParams: [undefined] }]);
+    const list = renderPage(to.assets(), [["assets", "list", "", ""], { items }]);
     expect(list.match(/模拟测试/g)).toHaveLength(1);
     expect(list).toContain(to.asset(asset.id));
     const detail = {
