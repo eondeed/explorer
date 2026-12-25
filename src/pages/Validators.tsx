@@ -1,4 +1,5 @@
-import { formatBytes, formatInt, type ValidatorRow } from "@eondeed/sdk";
+import { formatBytes, formatInt } from "@eondeed/kit";
+import type { ValidatorRow } from "@eondeed/sdk";
 import { AddressTag, DataTable, HashText, Meter, type Column } from "@eondeed/ui";
 import { useQuery } from "@tanstack/react-query";
 import { useApi } from "../api";

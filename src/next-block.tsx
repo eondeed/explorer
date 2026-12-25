@@ -1,13 +1,5 @@
-import {
-  CONSENSUS_STEPS,
-  consensusStepLabel,
-  formatInt,
-  shortHash,
-  type BlockRow,
-  type ConsensusState,
-  type Summary,
-  type ValidatorRow,
-} from "@eondeed/sdk";
+import { CONSENSUS_STEPS, consensusStepLabel, formatInt, shortHash } from "@eondeed/kit";
+import type { BlockRow, ConsensusState, Summary, ValidatorRow } from "@eondeed/sdk";
 import { cx, Identicon } from "@eondeed/ui";
 import { Link } from "react-router";
 import { useNow } from "./api";

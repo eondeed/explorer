@@ -1,17 +1,5 @@
-import {
-  ApiError,
-  apiErrorText,
-  formatAmount,
-  formatBytes,
-  formatInt,
-  formatTime,
-  retentionLabel,
-  sigAlg,
-  timeAgo,
-  sigAlgRole,
-  txTypeLabel,
-  type TxDetail,
-} from "@eondeed/sdk";
+import { apiErrorText, formatBytes, formatInt, formatTime, retentionLabel, sigAlg, timeAgo, sigAlgRole, txTypeLabel } from "@eondeed/kit";
+import { ApiError, formatAmount, type TxDetail } from "@eondeed/sdk";
 import { AddressTag, HashText, Skeleton, StatusPill, TierBadge, TxTypeTag } from "@eondeed/ui";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";

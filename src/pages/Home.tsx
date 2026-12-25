@@ -1,4 +1,5 @@
-import { formatBytes, formatDuration, formatInt, nodeErrorText, retentionLabel, sigAlg, timeAgo, type BlockRow, type Summary } from "@eondeed/sdk";
+import { formatBytes, formatDuration, formatInt, nodeErrorText, retentionLabel, sigAlg, timeAgo } from "@eondeed/kit";
+import type { BlockRow, Summary } from "@eondeed/sdk";
 import { BlockRibbon, cx, DataTable, SizeLegend, Skeleton, TierBadge } from "@eondeed/ui";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowUpRight } from "lucide-react";

@@ -1,5 +1,5 @@
 // 区块浏览器的中文。en.tsx 的类型取自这里，加一条就要补一条英文。
-import { formatBytes, formatInt } from "@eondeed/sdk";
+import { formatBytes, formatInt } from "@eondeed/kit";
 import type { ReactNode } from "react";
 
 /** 句子里的数字：等宽，比周围的字亮一档。 */

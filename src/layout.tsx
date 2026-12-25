@@ -1,5 +1,5 @@
 // 版面的几块基本结构，样式在 index.css。
-import { apiErrorText } from "@eondeed/sdk";
+import { apiErrorText } from "@eondeed/kit";
 import { cx, Skeleton } from "@eondeed/ui";
 import type { ReactNode } from "react";
 import { useM } from "./i18n";

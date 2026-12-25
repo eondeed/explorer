@@ -1,5 +1,5 @@
 // 区块浏览器的英文，条目与 zh.tsx 一一对应。
-import { formatBytes, formatInt, plural } from "@eondeed/sdk";
+import { formatBytes, formatInt, plural } from "@eondeed/kit";
 import type { ReactNode } from "react";
 import type { Messages } from "./zh";
 

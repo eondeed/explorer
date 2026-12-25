@@ -1,4 +1,5 @@
-import { formatAmount, formatBytes, formatDuration, formatInt, retentionLabel, sigAlg } from "@eondeed/sdk";
+import { formatBytes, formatDuration, formatInt, retentionLabel, sigAlg } from "@eondeed/kit";
+import { formatAmount } from "@eondeed/sdk";
 import { HashText, SigAlgChip, TierBadge } from "@eondeed/ui";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";

@@ -1,4 +1,4 @@
-import { DEFAULT_LANG, messages, setLang, type Dict, type Lang } from "@eondeed/sdk";
+import { DEFAULT_LANG, messages, setLang, type Dict, type Lang } from "@eondeed/kit";
 import { useMessages } from "@eondeed/ui";
 import { en } from "./en";
 import { zh, type Messages } from "./zh";

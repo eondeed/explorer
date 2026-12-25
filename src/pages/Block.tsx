@@ -1,4 +1,5 @@
-import { ApiError, formatBytes, formatDuration, formatInt, formatTime, timeAgo } from "@eondeed/sdk";
+import { formatBytes, formatDuration, formatInt, formatTime, timeAgo } from "@eondeed/kit";
+import { ApiError } from "@eondeed/sdk";
 import { AddressTag, DataTable, HashText, Meter, SizeLegend } from "@eondeed/ui";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight } from "lucide-react";

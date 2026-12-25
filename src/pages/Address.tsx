@@ -1,4 +1,5 @@
-import { ApiError, formatAmount, isHash } from "@eondeed/sdk";
+import { isHash } from "@eondeed/kit";
+import { ApiError, formatAmount } from "@eondeed/sdk";
 import { HashText, Identicon, Segmented, Skeleton, StatusPill } from "@eondeed/ui";
 import { useQuery } from "@tanstack/react-query";
 import { useParams, useSearchParams } from "react-router";

@@ -1,15 +1,5 @@
-import {
-  formatAmount,
-  formatBytes,
-  formatInt,
-  retentionLabel,
-  statusLabel,
-  timeAgo,
-  type AssetRow,
-  type BlockRow,
-  type Page,
-  type TxRow,
-} from "@eondeed/sdk";
+import { formatBytes, formatInt, retentionLabel, statusLabel, timeAgo } from "@eondeed/kit";
+import { formatAmount, type AssetRow, type BlockRow, type Page, type TxRow } from "@eondeed/sdk";
 import {
   AddressTag,
   DataTable,

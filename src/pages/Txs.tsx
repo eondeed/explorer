@@ -1,4 +1,5 @@
-import { txTypeLabel, type TxType } from "@eondeed/sdk";
+import { txTypeLabel } from "@eondeed/kit";
+import type { TxType } from "@eondeed/sdk";
 import { Segmented, SizeLegend } from "@eondeed/ui";
 import { useSearchParams } from "react-router";
 import { useApi } from "../api";

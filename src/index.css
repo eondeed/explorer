@@ -1,4 +1,6 @@
 @import "@eondeed/ui/styles.css";
+@source "./";
+@source "../*.html";
 
 /*
  * 版式和官网（www.eondeed.com）一致：铺满屏幕、不用卡片，

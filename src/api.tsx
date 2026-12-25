@@ -7,7 +7,7 @@ export const MOCK = import.meta.env.VITE_MOCK === "1";
 
 export async function loadApi(): Promise<Api> {
   if (MOCK) {
-    const { createMockApi } = await import("@eondeed/sdk/mock");
+    const { createMockApi } = await import("@eondeed/kit/mock");
     return createMockApi();
   }
   return createHttpApi(import.meta.env.VITE_API_BASE ?? "");

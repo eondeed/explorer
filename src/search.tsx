@@ -1,4 +1,5 @@
-import { apiErrorText, shortHash, type SearchMatch } from "@eondeed/sdk";
+import { apiErrorText, shortHash } from "@eondeed/kit";
+import type { SearchMatch } from "@eondeed/sdk";
 import { cx } from "@eondeed/ui";
 import { LoaderCircle, Search, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";

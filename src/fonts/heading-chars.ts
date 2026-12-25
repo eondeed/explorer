@@ -3,10 +3,10 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const WEB = join(import.meta.dirname, "../../../..");
-const SOURCES = ["apps/explorer/src/i18n/zh.tsx", "packages/sdk/src/text.ts", "packages/ui/src/text.ts"];
+const ROOT = join(import.meta.dirname, "../..");
+const SOURCES = ["src/i18n/zh.tsx", "packages/kit/src/text.ts", "packages/ui/src/text.ts"];
 
 export function headingChars(): string {
-  const text = SOURCES.map((p) => readFileSync(join(WEB, p), "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "")).join("");
+  const text = SOURCES.map((p) => readFileSync(join(ROOT, p), "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "")).join("");
   return [...new Set(text)].filter((c) => /\p{Script=Han}|[，。、：（）“”]/u.test(c)).sort().join("");
 }

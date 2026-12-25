@@ -1,5 +1,5 @@
-import { setLang } from "@eondeed/sdk";
-import { createMockApi } from "@eondeed/sdk/mock";
+import { setLang } from "@eondeed/kit";
+import { createMockApi } from "@eondeed/kit/mock";
 import { QueryClient, QueryClientProvider, type QueryKey } from "@tanstack/react-query";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";

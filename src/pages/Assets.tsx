@@ -1,4 +1,4 @@
-import { statusLabel, tierLabel } from "@eondeed/sdk";
+import { statusLabel, tierLabel } from "@eondeed/kit";
 import { Segmented } from "@eondeed/ui";
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "react-router";

@@ -1,13 +1,5 @@
-import {
-  consensusStepLabel,
-  formatBytes,
-  formatDuration,
-  formatInt,
-  nodeErrorText,
-  shortHash,
-  sigAlg,
-  type NodeInfo,
-} from "@eondeed/sdk";
+import { consensusStepLabel, formatBytes, formatDuration, formatInt, nodeErrorText, shortHash, sigAlg } from "@eondeed/kit";
+import type { NodeInfo } from "@eondeed/sdk";
 import { Skeleton, StatusPill } from "@eondeed/ui";
 import { useQuery } from "@tanstack/react-query";
 import { useApi } from "../api";
